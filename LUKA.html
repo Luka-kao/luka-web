@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Studio Portfolio - LUKA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* 浅色系科技感核心色彩库 */
+            --bg-color: #F5F5F7; 
+            --text-color: #1D1D1F; 
+            --accent-color: #0066FF; 
+            --text-secondary: rgba(29, 29, 31, 0.55);
+            --border-color: rgba(0, 0, 0, 0.08);
+            --card-bg: rgba(255, 255, 255, 0.6);
+            --card-shadow: 0 15px 40px rgba(0, 0, 0, 0.04);
+            
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-bounce: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            --space-xs: 8px; --space-sm: 16px; --space-md: 24px; --space-lg: 32px; --space-xl: 40px; --space-xxl: 80px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { width: 100%; font-family: var(--font-main); background-color: var(--bg-color); color: var(--text-color); overflow-x: hidden; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+        ::selection { background-color: var(--accent-color); color: #FFF; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 4px; transition: background 0.3s; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-color); }
+
+        @media (pointer: fine) { body, a, button, .marquee-item, .work-card-wrapper, .dot, .ring-item { cursor: none; } }
+        
+        /* 移动端触屏隐藏自定义光标 */
+        @media (hover: none) and (pointer: coarse) {
+            .cursor-dot { display: none !important; }
+        }
+        
+        .cursor-dot { position: fixed; top: 0; left: 0; width: 10px; height: 10px; background-color: var(--accent-color); border-radius: 50%; pointer-events: none; z-index: 999999; transform: translate(-50%, -50%); transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s; box-shadow: 0 0 15px rgba(0, 102, 255, 0.3); }
+        .cursor-dot.hovered { transform: translate(-50%, -50%) scale(4); background-color: rgba(0, 102, 255, 0.1); border: 1px solid var(--accent-color); box-shadow: none; }
+        .cursor-dot.clicked { transform: translate(-50%, -50%) scale(1.5); background-color: var(--accent-color); }
+        .accent-dot { color: var(--accent-color); text-shadow: 0 0 15px rgba(0, 102, 255, 0.3); display: inline-block; transform: translateX(4px); }
+
+        .ambient-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 2; overflow: hidden; pointer-events: none; }
+        .orb { position: absolute; border-radius: 50%; z-index: 1; background-color: #FFFFFF; background-image: linear-gradient(135deg, rgba(0,102,255,0.08) 0%, transparent 40%, rgba(255,255,255,0.8) 60%, transparent 100%); box-shadow: 0 25px 50px rgba(0,102,255,0.05), inset 0 1px 1px rgba(255,255,255,0.8), inset 2px 5px 15px rgba(0,102,255,0.04), inset -1px -3px 8px rgba(255,255,255,0.5), inset 0 0 25px rgba(255,255,255,0.9); border: 1px solid rgba(255,255,255,0.6); overflow: hidden; }
+        .orb::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at 30% 30%, rgba(255,255,255,0.6) 0%, transparent 50%); filter: blur(1px); }
+
+        @keyframes d-float1 { 0%,100%{transform:translate(0,0) scale(1)} 25%{transform:translate(12vw,-15vh) scale(1.15)} 50%{transform:translate(25vw,5vh) scale(0.9)} 75%{transform:translate(5vw,20vh) scale(1.05)} }
+        @keyframes d-float2 { 0%,100%{transform:translate(0,0) scale(1)} 30%{transform:translate(-18vw,12vh) scale(0.85)} 60%{transform:translate(-5vw,-25vh) scale(1.2)} 80%{transform:translate(15vw,-10vh) scale(0.95)} }
+        @keyframes d-float3 { 0%,100%{transform:translate(0,0) scale(1)} 20%{transform:translate(10vw,25vh) scale(1.1)} 50%{transform:translate(-15vw,15vh) scale(0.9)} 80%{transform:translate(-20vw,-15vh) scale(1.05)} }
+
+        .orb-1 { width: 140px; height: 140px; top: 20%; left: 10%; animation: d-float1 25s ease-in-out infinite -5s; }
+        .orb-2 { width: 60px; height: 60px; top: 15%; left: 5%; animation: d-float2 18s ease-in-out infinite -2s; }
+        .orb-3 { width: 320px; height: 320px; top: 0%; left: 20%; animation: d-float3 35s ease-in-out infinite -10s; }
+        .orb-4 { width: 110px; height: 110px; bottom: 20%; left: 30%; animation: d-float1 28s ease-in-out infinite reverse -8s; }
+        .orb-5 { width: 400px; height: 400px; bottom: -5%; right: 0%; animation: d-float2 40s ease-in-out infinite -15s; }
+        .orb-6 { width: 200px; height: 200px; top: 10%; right: 15%; animation: d-float3 30s ease-in-out infinite alternate -4s; }
+        .orb-7 { width: 50px; height: 50px; top: 30%; right: 25%; animation: d-float1 15s ease-in-out infinite -1s; }
+
+        .frosted-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAAC5w73DAAAAMFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADY/OQ8AAAAB3RSTlMAAQIDBAUGBwgJCgsMDQ4PDxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+PxL1KAAAAAxJREFUOMtjYGRkYAAAAwIBbX50HDAAAAAASUVORK5CYII='); opacity: 0.03; }
+
+        header { position: fixed; width: 100%; display: flex; justify-content: space-between; align-items: center; height: 70px; z-index: 100; background: rgba(245, 245, 247, 0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-color); padding: 0 4vw; }
+        .logo { font-size: 16px; font-weight: 700; letter-spacing: 2px; color: var(--text-color); text-decoration: none; transition: var(--transition-bounce); }
+        .logo:hover { color: var(--accent-color); text-shadow: 0 0 10px rgba(0, 102, 255, 0.2); transform: scale(1.05); }
+        .main-nav { display: flex; gap: var(--space-lg); }
+        .main-nav a { color: var(--text-secondary); text-decoration: none; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; transition: var(--transition-bounce); }
+        .main-nav a:hover { color: var(--text-color); transform: translateY(-2px); }
+
+        .content-wrapper { position: relative; width: 100%; }
+        
+        /* 修复首屏自适应高度挤压问题 */
+        .hero-section { min-height: 100vh; height: auto; display: flex; flex-direction: column; padding-top: 70px; position: relative; }
+        .texts-wrapper { flex: 1; display: flex; flex-direction: column; position: relative; z-index: 1; justify-content: flex-start; }
+        .text-row { flex: 1; min-height: clamp(90px, 15vh, 220px); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; padding: 0 4vw; transform-origin: center top; will-change: transform, opacity; }
+        .text-row h1, .text-row h2 { font-size: clamp(4rem, 8vw, 12rem); font-weight: 600; line-height: 1; white-space: nowrap; letter-spacing: -0.04em; transition: font-size 0.3s ease; text-shadow: 0 10px 30px rgba(0,0,0,0.03); }
+        .dynamic-title { display: inline-block; height: 1.1em; overflow: hidden; vertical-align: bottom; color: var(--accent-color); }
+        .word-slider { display: flex; flex-direction: column; animation: flipWords 12s cubic-bezier(0.85, 0, 0.15, 1) infinite; }
+        .word-slider span { display: block; height: 1.1em; line-height: 1; }
+        @keyframes flipWords { 0%,10%{transform:translateY(0)} 16.66%,26.66%{transform:translateY(-1.1em)} 33.33%,43.33%{transform:translateY(-2.2em)} 50%,60%{transform:translateY(-3.3em)} 66.66%,76.66%{transform:translateY(-4.4em)} 83.33%,93.33%{transform:translateY(-5.5em)} 100%{transform:translateY(-6.6em)} }
+
+        .intro-typewriter { padding: var(--space-sm) 4vw var(--space-xl) 4vw; max-width: 100%; display: flex; align-items: flex-start; transform-origin: center top; will-change: transform, opacity; position: relative; }
+        .intro-typewriter::before { content: ''; position: absolute; left: 4vw; top: calc(var(--space-sm) + 8px); bottom: var(--space-xl); width: 4px; background: var(--accent-color); border-radius: 2px; opacity: 0.8; box-shadow: 0 0 10px rgba(0, 102, 255, 0.3); }
+        .intro-text-box { padding-left: var(--space-lg); width: 100%; }
+        /* 允许打字机文本自然换行 */
+        .intro-typewriter p { font-size: clamp(0.95rem, 1.2vw, 1.1rem); color: rgba(29, 29, 31, 0.85); line-height: 2; font-weight: 500; display: inline; letter-spacing: 0.5px; white-space: normal; word-break: keep-all; }
+        .cursor-blink { color: var(--accent-color); font-weight: 700; font-size: 1.2rem; margin-left: 4px; animation: blink 1s step-end infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* 联系方式回归文档流 */
+        .hero-contact { position: relative; padding: var(--space-md) 4vw var(--space-xl) 4vw; display: flex; flex-direction: column; gap: var(--space-sm); z-index: 10; margin-top: auto; }
+        .contact-item { display: flex; flex-direction: column; gap: 4px; }
+        .contact-item span { font-size: 10px; color: var(--text-secondary); letter-spacing: 2px; text-transform: uppercase; font-weight: 600;}
+        .contact-item a { font-size: 15px; color: var(--text-color); text-decoration: none; letter-spacing: 1px; font-weight: 600; transition: var(--transition-bounce); transform-origin: left center;}
+        .contact-item a:hover { color: var(--accent-color); transform: translateX(5px); }
+
+        .marquee-wrapper { width: 100%; overflow: hidden; padding: var(--space-lg) 0; display: flex; position: relative; z-index: 10; }
+        .marquee-wrapper::before, .marquee-wrapper::after { content: ''; position: absolute; top: 0; bottom: 0; width: 25vw; z-index: 2; pointer-events: none; }
+        .marquee-wrapper::before { left: 0; background: linear-gradient(to right, var(--bg-color), transparent); }
+        .marquee-wrapper::after { right: 0; background: linear-gradient(to left, var(--bg-color), transparent); }
+        .marquee-content { display: flex; width: max-content; animation: marquee 35s linear infinite; }
+        .marquee-group { display: flex; align-items: center; flex-shrink: 0; gap: var(--space-md); padding-right: var(--space-md); }
+        .marquee-item { padding: 8px var(--space-md); color: var(--text-secondary); font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; border: 1px solid var(--border-color); border-radius: 30px; transition: var(--transition-bounce); user-select: none; white-space: nowrap; background: rgba(255,255,255,0.4); backdrop-filter: blur(5px);}
+        .marquee-item:hover { color: #FFF; border-color: var(--accent-color); background: var(--accent-color); transform: scale(1.05); box-shadow: 0 5px 15px rgba(0, 102, 255, 0.2);}
+        @keyframes marquee { to { transform: translateX(-50%); } }
+
+        section.module { padding: var(--space-xxl) 4vw; position: relative; z-index: 10; }
+        #about { padding-top: var(--space-xl); }
+
+        .reveal { opacity: 0; transform: translateY(60px); transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.16,1,0.3,1); will-change: opacity, transform; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .chapter-divider { width: 100%; margin-bottom: var(--space-xxl); display: flex; flex-direction: column; gap: var(--space-sm); }
+        .chapter-label { display: flex; align-items: baseline; gap: var(--space-xs); }
+        .chapter-num { font-size: 0.75rem; color: var(--accent-color); font-weight: 800; letter-spacing: 1px; }
+        .chapter-title { font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 4px; font-weight: 600; }
+        .chapter-line { width: 100%; height: 1px; background: var(--border-color); position: relative; overflow: hidden; }
+        .chapter-glow-node { position: absolute; top: 0; left: -150px; width: 150px; height: 100%; background: linear-gradient(90deg, transparent, var(--accent-color), transparent); animation: scan-line 5s cubic-bezier(0.4,0,0.2,1) infinite; box-shadow: 0 0 10px rgba(0, 102, 255, 0.3); }
+        @keyframes scan-line { to { left: 100%; } }
+
+        .about-bento { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
+        .card-exp { grid-column: 1 / -1; } 
+
+        .glass-card { background: var(--card-bg); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid var(--border-color); border-radius: 24px; padding: var(--space-xl); box-shadow: var(--card-shadow); transition: border-color 0.4s ease, transform 0.4s cubic-bezier(0.16,1,0.3,1); position: relative; overflow: hidden; }
+        .glass-card::before, .work-card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(600px circle at var(--mouse-x,-500px) var(--mouse-y,-500px), rgba(0,0,0,0.03), transparent 40%); z-index: 0; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+        .work-card::before { background: radial-gradient(800px circle at var(--mouse-x,-500px) var(--mouse-y,-500px), rgba(0,0,0,0.05), transparent 40%); z-index: 1; }
+        .glass-card:hover::before, .work-card-wrapper:hover .work-card::before { opacity: 1; }
+        .glass-card > * { position: relative; z-index: 1; }
+        .glass-card:hover { transform: translateY(-4px); border-color: rgba(0,0,0,0.15); }
+
+        .card-header-bar { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-lg); padding-bottom: var(--space-md); border-bottom: 1px solid var(--border-color); }
+        .card-header-bar svg { width: 24px; height: 24px; fill: none; stroke: var(--text-color); stroke-width: 2; }
+        .card-title-cn { font-size: 1.3rem; font-weight: 700; letter-spacing: 2px; }
+        .card-title-en { font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1.5px; padding-left: 10px; border-left: 2px solid var(--accent-color); font-weight: 700;}
+
+        .timeline-item-exp, .timeline-item-edu { position: relative; margin-bottom: var(--space-lg); }
+        .timeline-item-exp:last-child, .timeline-item-edu:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .timeline-item-exp:not(:last-child) { padding-bottom: var(--space-md); border-bottom: 1px solid var(--border-color); }
+        .timeline-item-exp h4, .timeline-item-edu h4 { font-size: 1.15rem; font-weight: 700; margin-bottom: var(--space-xs); line-height: 1.4; }
+        .timeline-item-exp p, .timeline-item-edu p { font-size: 0.95rem; color: rgba(0,0,0,0.65); line-height: 1.6; font-weight: 500; }
+        
+        .expand-content { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.2,0.8,0.2,1); }
+        .expand-inner { padding: var(--space-sm); background: rgba(0,0,0,0.02); border-radius: 12px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; margin-top: var(--space-sm); border: 1px solid var(--border-color); backdrop-filter: blur(10px);}
+        .expand-btn-icon { background: none; border: none; padding: 0; color: var(--text-secondary); transition: var(--transition-bounce); display: inline-flex; cursor: pointer; margin-top: var(--space-xs);}
+        .expand-btn-icon:hover { color: var(--accent-color); transform: scale(1.15); filter: drop-shadow(0 2px 5px rgba(0, 102, 255, 0.2));}
+        .expand-btn-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+        .expand-btn-icon.active { transform: rotate(135deg); color: var(--accent-color); } 
+        
+        .skills-chart { margin-top: var(--space-sm); }
+        .skill-bar { margin-bottom: var(--space-md); }
+        .skill-bar:last-child { margin-bottom: 0; }
+        .skill-info { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: var(--space-xs); color: var(--text-secondary); font-weight: 600; }
+        .skill-info span:last-child { color: var(--accent-color); font-weight: 800; }
+        .progress-bg { height: 6px; background: rgba(0,0,0,0.06); border-radius: 3px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, rgba(0, 102, 255, 0.4), var(--accent-color)); border-radius: 3px; box-shadow: 2px 0 10px rgba(0, 102, 255, 0.3);}
+
+        .works-split-layout { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xxl); min-height: 500px; position: relative; z-index: 10; }
+        .works-info-container { width: 38%; display: flex; flex-direction: column; position: relative; z-index: 20; }
+        .works-text-content { transition: opacity 0.4s, transform 0.4s cubic-bezier(0.16,1,0.3,1); will-change: opacity, transform; }
+        
+        .work-category { font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 12px; font-weight: 700; display: inline-block; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; }
+        .work-category span { color: var(--accent-color); }
+        .work-title { font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 800; margin-bottom: 12px; line-height: 1.2; letter-spacing: 1px; }
+        .work-desc { font-size: 0.95rem; color: rgba(0,0,0,0.7); line-height: 1.7; margin-bottom: var(--space-lg); max-width: 90%; }
+        
+        .work-btn { background: transparent; border: 1px solid var(--border-color); color: var(--text-color); padding: 12px 28px; border-radius: 30px; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 12px; transition: var(--transition-bounce); text-transform: uppercase; letter-spacing: 1px; }
+        .work-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform 0.3s; }
+        .work-btn:hover { border-color: var(--accent-color); color: #FFF; background: var(--accent-color); box-shadow: 0 10px 20px rgba(0, 102, 255, 0.2); transform: translateX(5px); }
+        .work-btn:hover svg { transform: translateX(4px); }
+
+        .gallery-pagination { display: flex; align-items: center; gap: 10px; margin-top: var(--space-xxl); position: relative; z-index: 60; flex-wrap: wrap; max-width: 90%; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background-color: rgba(0,0,0,0.15); transition: all 0.4s cubic-bezier(0.16,1,0.3,1); position: relative; cursor: pointer; pointer-events: auto; flex-shrink: 0;}
+        .dot::after { content: ''; position: absolute; top: -8px; left: -8px; right: -8px; bottom: -8px; }
+        .dot:hover { background-color: rgba(0,0,0,0.4); transform: scale(1.5); }
+        .dot.active { width: 24px; border-radius: 8px; background-color: var(--accent-color); box-shadow: 0 0 10px rgba(0, 102, 255, 0.3); }
+
+        .works-gallery-container { width: 62%; position: relative; padding: 40px 0; }
+        .works-gallery-container::after { content: ''; position: absolute; top: -20px; bottom: -20px; right: -10vw; width: 15vw; z-index: 50; pointer-events: none; background: linear-gradient(to left, var(--bg-color), transparent); }
+        .gallery-track { display: flex; align-items: center; gap: var(--space-lg); width: max-content; will-change: transform; }
+
+        .work-card-wrapper { width: clamp(240px, 22vw, 320px); aspect-ratio: 4/5; position: relative; will-change: transform, opacity, z-index; cursor: pointer; border-radius: 20px; pointer-events: auto; }
+        .work-card { width: 100%; height: 100%; background-color: rgba(255,255,255,0.7); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.8); border-radius: inherit; position: relative; overflow: hidden; transform-origin: center; transition: border-color 0.4s, box-shadow 0.4s; display: flex; justify-content: center; align-items: center; color: var(--text-color); will-change: transform, opacity; box-shadow: 0 10px 30px rgba(0,0,0,0.03); }
+        
+        #archive { overflow: hidden; position: relative; padding-bottom: 60px; } 
+        .archive-header { margin-bottom: 40px; position: relative; z-index: 20; pointer-events: none;}
+        .archive-ring-scene { width: 100%; height: 80vh; min-height: 550px; perspective: 2500px; display: flex; justify-content: center; align-items: center; position: relative; z-index: 10; cursor: grab; margin-top: -40px; margin-bottom: 40px; }
+        .archive-ring-scene:active { cursor: grabbing; }
+        .archive-ring-scene::before, .archive-ring-scene::after { content: ''; position: absolute; left: 0; width: 100%; height: 80px; z-index: 20; pointer-events: none; }
+        .archive-ring-scene::before { top: 0; background: linear-gradient(to bottom, var(--bg-color), rgba(245,245,247,0)); }
+        .archive-ring-scene::after { bottom: 0; background: linear-gradient(to top, var(--bg-color), rgba(245,245,247,0)); }
+
+        .archive-ring-container { width: 0; height: 0; transform-style: preserve-3d; will-change: transform; transform: rotateX(-8deg) rotateZ(-4deg); }
+        .ring-item { position: absolute; width: clamp(90px, 9vw, 140px); aspect-ratio: 9/16; transform-origin: center; background: linear-gradient(135deg, #fff, #f0f0f5); border: 1px solid rgba(255,255,255,0.9); border-radius: 10px; box-shadow: -10px 0 25px rgba(0,0,0,0.08), inset 0 0 0 1px rgba(0,0,0,0.02); display: flex; flex-direction: column; justify-content: flex-end; padding: 10px; color: #111; overflow: hidden; user-select: none; -webkit-user-drag: none; filter: grayscale(50%) opacity(0.85); transition: filter 0.4s, box-shadow 0.4s; }
+        .ring-item::before { content: ''; position: absolute; top: 12px; left: 12px; width: 24px; height: 24px; border-radius: 50%; background: rgba(0,0,0,0.05); }
+        .ring-item::after { content: ''; position: absolute; top: 42px; left: 12px; width: 50%; height: 4px; border-radius: 2px; background: rgba(0,0,0,0.05); }
+        .ring-item .item-title { font-size: clamp(0.9rem, 1.4vw, 1.3rem); font-weight: 800; letter-spacing: -0.5px; margin-bottom: 4px; opacity: 0.9; line-height: 1; color: var(--text-color); }
+        .ring-item .item-sub { font-size: 0.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.5; margin-bottom: 6px; }
+        .ring-item:hover { filter: grayscale(0%) opacity(1); box-shadow: -20px 0 40px rgba(0,0,0,0.12), 0 0 0 2px var(--accent-color); cursor: pointer; }
+
+        /* 移动端细微调整 */
+        @media (max-width: 900px) { 
+            .about-bento { grid-template-columns: 1fr; } 
+            .works-split-layout { flex-direction: column; align-items: flex-start; gap: var(--space-xl); } 
+            .works-info-container, .works-gallery-container { width: 100%; } 
+            .gallery-pagination { margin-top: var(--space-md); } 
+        }
+        @media (max-width: 600px) { 
+            h1, h2 { font-size: clamp(3rem, 9vw, 5rem); } 
+            .main-nav { display: none; } 
+            /* 移动端缩小关闭按钮，防止遮挡内容 */
+            .close-btn { width: 44px; height: 44px; top: 20px; font-size: 24px; } 
+            .modal-body { padding-top: 12vh; }
+        }
+
+        /* ========================================================================= */
+        /* Part 02 Selected Works：全屏大页 Modal */
+        /* ========================================================================= */
+        .modal { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            z-index: 99990; 
+            display: flex; justify-content: center; align-items: flex-end; 
+            opacity: 0; pointer-events: none; 
+            transition: opacity 0.5s cubic-bezier(0.16,1,0.3,1); 
+            background: rgba(245,245,247,0.4);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); 
+        }
+        .modal.active { opacity: 1; pointer-events: auto; }
+        
+        .modal-content { 
+            width: 100vw; height: 100vh; 
+            background: #FFFFFF; 
+            position: relative; 
+            transform: translateY(12vh); 
+            transition: transform 0.7s cubic-bezier(0.16,1,0.3,1); 
+            display: flex; flex-direction: column;
+            overflow-y: auto; overflow-x: hidden;
+            border-radius: 0; 
+        }
+        .modal.active .modal-content { transform: translateY(0); }
+        
+        .modal-body { max-width: 1600px; margin: 0 auto; padding: 16vh 6vw 12vh; width: 100%; }
+
+        .modal-header-layout { display: flex; flex-direction: column; gap: var(--space-xl); margin-bottom: 12vh; }
+        @media (min-width: 1024px) {
+            .modal-header-layout { flex-direction: row; justify-content: space-between; align-items: flex-start; }
+            .modal-title-col { width: 50%; margin-bottom: 0; }
+            .modal-desc-col { width: 42%; margin-bottom: 0; padding-bottom: 0; margin-top: 44px; }
+        }
+        
+        .modal-tag { display: inline-block; font-size: 0.8rem; color: var(--accent-color); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; position: relative;}
+        .modal-tag::after { content:''; display:block; width: 30px; height: 1px; background: var(--accent-color); margin-top: 8px;}
+        
+        #modalTitle { font-size: clamp(2rem, 3.5vw, 4rem); font-weight: 600; color: var(--text-color); line-height: 1.15; letter-spacing: -0.01em; margin: 0;}
+        #modalDesc { line-height: 2; color: rgba(29,29,31,0.75); font-size: clamp(0.95rem, 1vw, 1.05rem); font-weight: 300; letter-spacing: 0.5px; margin: 0;}
+
+        .modal-images-grid { display: flex; flex-direction: column; gap: 10vh; width: 100%; }
+        .img-block { position: relative; width: 100%; }
+        
+        .modal-detail-img {
+            width: 100%;
+            height: auto;
+            border-radius: 24px;
+            display: block;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+            background-color: #F5F5F7; 
+            background-image: linear-gradient(rgba(0,0,0,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            min-height: 400px;
+        }
+
+        .img-caption { margin-top: 20px; font-size: 0.8rem; font-weight: 500; color: rgba(29,29,31,0.5); text-transform: uppercase; letter-spacing: 1.5px; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 12px; display: inline-block;}
+
+        .close-btn { 
+            position: fixed; top: 40px; right: 4vw; z-index: 10001; font-size: 28px; font-weight: 300; 
+            background: rgba(255,255,255,0.85); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(0,0,0,0.05); color: var(--text-color); 
+            transition: all 0.4s cubic-bezier(0.16,1,0.3,1); cursor: pointer; 
+            display: flex; justify-content: center; align-items: center; 
+            width: 60px; height: 60px; border-radius: 50%; box-shadow: 0 10px 30px rgba(0,0,0,0.08); 
+        }
+        .close-btn:hover { color: #FFF; background: var(--text-color); border-color: var(--text-color); transform: rotate(90deg) scale(1.05); box-shadow: 0 15px 40px rgba(0,0,0,0.15);}
+
+        /* ========================================================================= */
+        /* Part 03 Archive：画廊级专属小视窗 Modal */
+        /* ========================================================================= */
+        .archive-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 99995; 
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.4s cubic-bezier(0.16,1,0.3,1);
+            background: rgba(245,245,247,0.7);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        }
+        .archive-modal.active { opacity: 1; pointer-events: auto; }
+        
+        .archive-modal-content {
+            width: fit-content; 
+            min-width: 320px; max-width: 88vw;
+            background: #FFFFFF; padding: var(--space-md); border-radius: 16px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.08); border: 1px solid rgba(0,0,0,0.05);
+            transform: translateY(20px) scale(0.98); transition: all 0.5s cubic-bezier(0.16,1,0.3,1);
+            position: relative; text-align: center;
+        }
+        .archive-modal.active .archive-modal-content { transform: translateY(0) scale(1); }
+        
+        .archive-close-btn {
+            position: absolute; top: -16px; right: -16px;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: #FFF; border: 1px solid rgba(0,0,0,0.08); box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex; justify-content: center; align-items: center;
+            font-size: 24px; font-weight: 300; color: var(--text-color);
+            cursor: pointer; transition: var(--transition-bounce); z-index: 10;
+        }
+        .archive-close-btn:hover { background: var(--text-color); color: #FFF; transform: scale(1.1) rotate(90deg); }
+
+        .archive-modal-img {
+            max-width: 100%; max-height: 65vh; width: auto; height: auto;
+            border-radius: 8px; margin: 0 auto var(--space-md) auto; display: block;
+            background-color: #F5F5F7; box-shadow: 0 5px 20px rgba(0,0,0,0.03); object-fit: contain;
+        }
+        
+        .archive-modal-info { padding: 0 10px 10px 10px; text-align: center; }
+        .archive-modal-tag { font-size: 0.65rem; color: var(--accent-color); font-weight: 700; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 12px; display: block; }
+        .archive-modal-title { font-size: 1.3rem; font-weight: 600; color: var(--text-color); letter-spacing: 0.5px; margin: 0; line-height: 1.2; }
+
+        /* ========================================================================= */
+        /* Part 04 Footer Styles */
+        /* ========================================================================= */
+        .site-footer {
+            padding: var(--space-xxl) 4vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-lg);
+            width: 100%;
+        }
+        .typing-container {
+            display: inline-block;
+            min-height: 4rem;
+        }
+        .footer-typing-text {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 800;
+            color: var(--text-color);
+            letter-spacing: -0.02em;
+            margin: 0;
+            line-height: 1;
+        }
+        .footer-bottom {
+            margin-top: var(--space-md);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 800px;
+        }
+        .copyright-text {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--text-color);
+            letter-spacing: 2px;
+        }
+        .disclaimer-text {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+        <div class="orb orb-4"></div><div class="orb orb-5"></div><div class="orb orb-6"></div><div class="orb orb-7"></div>
+    </div>
+    <div class="frosted-overlay"></div>
+
+    <div class="content-wrapper">
+        <header>
+            <a href="#home" class="logo">LUKA &copy;</a>
+            <nav class="main-nav"><a href="#home">Home</a><a href="#about">About</a><a href="#works">Works</a><a href="#archive">Archive</a></nav>
+        </header>
+
+        <section id="home" class="hero-section">
+            <div class="texts-wrapper">
+                <div class="text-row row-1"><h1>PERSONAL<span class="accent-dot">.</span></h1></div>
+                <div class="text-row row-2"><h2><div class="dynamic-title"><div class="word-slider">
+                    <span>DESIGN.</span><span>BRAND VISUAL.</span><span>SPATIAL VISION.</span><span>3D DESIGN.</span><span>ILLUSTRATION.</span><span>AIGC ART.</span><span>DESIGN.</span>
+                </div></div></h2></div>
+                <div class="text-row row-3" style="border-bottom: none; height: auto; padding-top: 3vh; padding-bottom: 1vh;">
+                    <h1>PORTFOLIO<span class="accent-dot">.</span></h1>
+                </div>
+                <div class="intro-typewriter">
+                    <div class="intro-text-box">
+                        <p id="typewriterText"></p><span class="cursor-blink">|</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-contact">
+                <div class="contact-item"><span>Email Address</span><a href="mailto:470586148@qq.com">470586148@qq.com</a></div>
+                <div class="contact-item"><span>Phone Number</span><a href="tel:+18652608055">+186-5260-8055</a></div>
+            </div>
+            <div class="marquee-wrapper">
+                <div class="marquee-content" id="marqueeContainer"></div>
+            </div>
+        </section>
+
+        <section id="about" class="module">
+            <div class="chapter-divider reveal">
+                <div class="chapter-label"><span class="chapter-num">01 /</span><span class="chapter-title">About Information</span></div>
+                <div class="chapter-line"><div class="chapter-glow-node"></div></div>
+            </div>
+            <div class="about-bento">
+                <div class="glass-card reveal" style="transition-delay: 0.1s;">
+                    <div class="card-header-bar"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><h3 class="card-title-cn">学历背景</h3><span class="card-title-en">Education</span></div>
+                    <div class="timeline-item-edu"><h4>艺术设计 硕士 (MA)</h4><p>南京艺术学院 • 2017 - 2021</p></div>
+                    <div class="timeline-item-edu"><h4>艺术设计 学士 (BA)</h4><p>安庆师范大学 • 2012 - 2016</p></div>
+                </div>
+                <div class="glass-card reveal" style="transition-delay: 0.2s;">
+                    <div class="card-header-bar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><h3 class="card-title-cn">职能分析</h3><span class="card-title-en">Function</span></div>
+                    <div class="skills-chart">
+                        <div class="skill-bar"><div class="skill-info"><span>品牌策略</span><span>90%</span></div><div class="progress-bg"><div class="progress-fill" style="width: 90%;"></div></div></div>
+                        <div class="skill-bar"><div class="skill-info"><span>视觉处理</span><span>95%</span></div><div class="progress-bg"><div class="progress-fill" style="width: 95%;"></div></div></div>
+                        <div class="skill-bar"><div class="skill-info"><span>AIGC</span><span>85%</span></div><div class="progress-bg"><div class="progress-fill" style="width: 85%;"></div></div></div>
+                    </div>
+                </div>
+                <div class="glass-card card-exp reveal" style="transition-delay: 0.3s;">
+                    <div class="card-header-bar"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><h3 class="card-title-cn">工作经历</h3><span class="card-title-en">Experience</span></div>
+                    <div class="timeline-item-exp">
+                        <h4>品牌推广 | 龙湖集团</h4><p>2024.11 - 2025.05 • 负责多个商业项目的品牌推广与设计。</p>
+                        <button class="expand-btn-icon" onclick="toggleDetails(this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></button>
+                        <div class="expand-content"><div class="expand-inner">- 统筹区域内多项目视觉创意全流程运维，从需求分析到落地执行，确保品牌形象统一规范。<br>- 建立并优化设计需求全流程标准，提升团队推广效率，形成可复用的区域项目管控机制。<br>- 搭建AI辅助设计工作流，赋能跨部门协同，提升创意产出效率与需求对接精准度。<br>- 协同项目团队与供应商，动态管控进度、预算与交付质量，推动区域品牌声量持续提升。</div></div>
+                    </div>
+                    <div class="timeline-item-exp">
+                        <h4>设计策划师 | 南京联创智慧城市科技有限公司</h4><p>2022.09 - 2024.04 • 专注品牌推广与落地项目设计。</p>
+                        <button class="expand-btn-icon" onclick="toggleDetails(this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></button>
+                        <div class="expand-content"><div class="expand-inner">- 统筹设计策划工作，主导项目可行性分析与规划方案输出，累计参与项目20余项，其中主责11项，覆盖品牌视觉、展览展会及数字界面等领域。<br>- 负责品牌展览展会项目全周期管理，从需求分析、创意沟通到落地执行，统一输出跨媒介视觉内容，强化品牌识别度与市场影响力。<br>- 建立并推广AI辅助工作流（ComfyUI ），将AI深度融入创意执行环节，提升设计效率与质量。<br>- 定期内部分享，推动AI与设计复用到多项目协作中，提升团队整体创新能力和协同效率。</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="works" class="module">
+            <div class="chapter-divider reveal">
+                <div class="chapter-label"><span class="chapter-num">02 /</span><span class="chapter-title">Selected Works</span></div>
+                <div class="chapter-line"><div class="chapter-glow-node"></div></div>
+            </div>
+            <div class="works-split-layout reveal" style="transition-delay: 0.1s;">
+                <div class="works-info-container">
+                    <div class="works-text-content" id="worksTextContent">
+                        <p class="work-category">PRESENTED BY <span>LUKA STUDIO</span></p>
+                        <h2 class="work-title" id="workTitle">初始化中...</h2>
+                        <p class="work-desc" id="workDesc">...</p>
+                        <button class="work-btn" onclick="openCurrentModal()">Explore Project 
+                            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </button>
+                    </div>
+                    <div class="gallery-pagination" id="galleryDots"></div>
+                </div>
+                <div class="works-gallery-container">
+                    <div class="gallery-track" id="galleryTrack"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="archive" class="module">
+            <div class="chapter-divider reveal">
+                <div class="chapter-label"><span class="chapter-num">03 /</span><span class="chapter-title">Visual Cortex</span></div>
+                <div class="chapter-line"><div class="chapter-glow-node"></div></div>
+            </div>
+            <div class="archive-header reveal">
+                <h2 style="font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 800; margin-bottom: var(--space-md);">Visual Archive</h2>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; max-width: 600px; line-height: 1.6;">Recent visual work files, with updated content at any time.</p>
+            </div>
+            <div class="archive-ring-scene" id="ringScene">
+                <div class="archive-ring-container" id="ringContainer"></div>
+            </div>
+        </section>
+
+        <footer id="siteFooter" class="site-footer module">
+            <div class="footer-content">
+                <div class="typing-container">
+                    <h2 class="footer-typing-text"><span id="footerTypewriter"></span><span class="cursor-blink">|</span></h2>
+                </div>
+                <div class="footer-bottom reveal">
+                    <p class="copyright-text">COPYRIGHT &copy; 2026 LUKA STUDIO. ALL RIGHTS RESERVED.</p>
+                    <p class="disclaimer-text">本网站所有视觉设计、品牌策略及代码实现均为个人原创作品。<br>仅作作品集展示与交流使用，未经许可请勿用于商业用途。</p>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <div class="modal" id="projectModal">
+        <button class="close-btn" onclick="closeModal()">×</button>
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="modal-header-layout">
+                    <div class="modal-title-col">
+                        <span class="modal-tag" id="modalCategory">CATEGORY</span>
+                        <h2 id="modalTitle">项目详细名称</h2>
+                    </div>
+                    <div class="modal-desc-col">
+                        <p id="modalDesc">项目详细说明和背景介绍区域...</p>
+                    </div>
+                </div>
+                
+                <div class="modal-images-grid" id="modalImagesGrid">
+                    </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="archive-modal" id="archiveModal">
+        <div class="archive-modal-content">
+            <button class="archive-close-btn" onclick="closeArchiveModal()">×</button>
+            <img class="archive-modal-img" id="archiveModalImg" src="" alt="Visual Concept">
+            <div class="archive-modal-info">
+                <span class="archive-modal-tag" id="archiveModalTag">FRAGMENT</span>
+                <h3 class="archive-modal-title" id="archiveModalTitle">Visual Concept 01</h3>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const mItems = ['Brand Visual', 'Spatial Vision', '3D Design', 'Illustration', 'AIGC Art'];
+        const mHtml = mItems.map(i => `<div class="marquee-item">${i}</div>`).join('');
+        document.getElementById('marqueeContainer').innerHTML = `<div class="marquee-group">${mHtml}${mHtml}</div><div class="marquee-group" aria-hidden="true">${mHtml}${mHtml}</div>`;
+
+        const cursorDot = document.getElementById('cursorDot');
+        const updateMouse = (e, el) => {
+            const r = el.getBoundingClientRect();
+            el.style.setProperty('--mouse-x', `${e.clientX - r.left}px`);
+            el.style.setProperty('--mouse-y', `${e.clientY - r.top}px`);
+        };
+
+        window.addEventListener('mousemove', e => {
+            cursorDot.style.left = `${e.clientX}px`; cursorDot.style.top = `${e.clientY}px`;
+        });
+        window.addEventListener('mousedown', () => cursorDot.classList.add('clicked'));
+        window.addEventListener('mouseup', () => cursorDot.classList.remove('clicked'));
+
+        const observer = new IntersectionObserver(e => e.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('active'); }), { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        function toggleDetails(btn) {
+            const content = btn.parentElement.querySelector('.expand-content');
+            btn.classList.toggle('active');
+            content.style.maxHeight = content.style.maxHeight && content.style.maxHeight !== '0px' ? '0px' : content.scrollHeight + "px";
+        }
+
+        const introHTML = "Hi，我是Luka。拥有6年视觉设计经验，深度参与国家级博物馆等重点项目，热衷AIGC在品牌中的融合应用。<br>精通设计全流程管理与工艺把控，具备敏锐的品牌策略思维和内容策划能力。";
+        const typeEl = document.getElementById('typewriterText');
+        let typeIdx = 0;
+        let isTag = false;
+        let textToType = "";
+
+        function typeWriter() {
+            if (typeIdx < introHTML.length) {
+                textToType += introHTML.charAt(typeIdx);
+                typeEl.innerHTML = textToType;
+                
+                let delay = Math.random() * 50 + 30; 
+                if (introHTML.charAt(typeIdx) === '<') isTag = true;
+                if (introHTML.charAt(typeIdx) === '>') isTag = false;
+                
+                typeIdx++;
+                
+                if (isTag) {
+                    typeWriter(); 
+                } else {
+                    setTimeout(typeWriter, delay);
+                }
+            }
+        }
+        setTimeout(typeWriter, 800);
+
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    const s = window.scrollY;
+                    document.querySelectorAll('.text-row, .intro-typewriter').forEach(t => { 
+                        t.style.opacity = Math.max(0, 1 - s/800); 
+                        t.style.transform = `translateY(${s * 0.15}px)`; 
+                    });
+                    const hc = document.querySelector('.hero-contact'); if(hc) hc.style.opacity = Math.max(0, 1 - s/600);
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        const pData = [
+            { 
+                tag: 'SPATIAL VISION', title: '苏州博物馆西馆-苏作馆', 
+                desc: '苏州市苏州博物馆西馆工艺厅项目——苏州技艺。', 
+                details: '整个展馆面积2886平方米，项目被划分为三个主题:雕玲珑、琢绮丽、绣华彩。苏式古典园林元素也是苏作馆的一大亮点，展厅设计中引入“一步一景，移步换景”的概念，恍如置身园林之中，光与影，简与繁，古与今相交映，如梦似幻。',
+                coverImg: './images/fengmian-01.jpg',
+                detailImgs: ['./images/subo-detail-01.jpg', './images/subo-detail-02.jpg', './images/subo-detail-03.jpg', './images/subo-detail-04.jpg']
+            },
+            { 
+                tag: 'SPATIAL VISION', title: '沙洲优黄博物馆', 
+                desc: '苏州市张家港市沙洲优黄文化园黄酒博物馆项目。', 
+                details: '围绕“黄酒”这一主题，根据每个展厅的展陈内容拆分出多个元素。将“稻米”、“酒杯”融入设计中，用设计符号表达出新的设计寓意，最终达到灵与肉的紧密结合。',
+                coverImg: './images/fengmian-02.jpg',
+                detailImgs: ['./images/huangjiu-detail-01.jpg', './images/huangjiu-detail-02.jpg', './images/huangjiu-detail-03.jpg', './images/huangjiu-detail-04.jpg', './images/huangjiu-detail-05.jpg'] 
+            },
+            { 
+                tag: 'SPATIAL VISION', title: '2023物联网大会', 
+                desc: '2023年世界物联网大会移动展区设计。', 
+                details: '在ComfyUl 中通过Canny线稿模型的精确控制，快速形成概念图完成项目前期的设计沟通工作。',
+                coverImg: './images/fengmian-03.jpg',
+                detailImgs: ['./images/wubohui-detail-01.jpg', './images/wubohui-detail-02.jpg', './images/wubohui-detail-03.jpg']
+            },
+            { tag: 'BRAND VISUAL', title: '天街发酵季', desc: '商业户外的大型面包节活动。', details: '以“发酵”为核心主题，融合欧洲新古典艺术美学与现代生活理念。', coverImg: './images/fengmian-04.jpg', detailImgs: ['./images/mianbaojie-detail-01.jpg', './images/mianbaojie-detail-02.jpg', './images/mianbaojie-detail-03.jpg', './images/mianbaojie-detail-04.jpg'] },
+            { tag: 'SPATIAL VISION', title: '天街5号门改造', desc: '户外引力场搭建。', details: '为了打造年轻时尚的引力场所，同时解决5号门人流较少问题，搭建可复用景观乐园。', coverImg: './images/fengmian-05.jpg', detailImgs: ['./images/yinglichang-detail-01.jpg', './images/yinglichang-detail-02.jpg', './images/yinglichang-detail-03.jpg'] },
+            { tag: 'SPATIAL VISION', title: '春光 氛围视觉', desc: '春季商业视觉呈现。', details: '以手绘鲜花组成季度KV视觉，并应用至整个商业体中，打造春季视觉体验。', coverImg: './images/fengmian-06.jpg', detailImgs: ['./images/chunguang-detail-01.jpg', './images/chunguang-detail-02.jpg', './images/chunguang-detail-03.jpg', './images/chunguang-detail-04.jpg'] },
+            { tag: 'AIGC ART', title: '绝对入戏——春季视觉', desc: '商业春季职业主题KV。', details: '以职业为主体，融合不同职业中“入戏”的概念。借助AIGC生成技术，展现职业男女忙碌的动态。', coverImg: './images/fengmian-07.jpg', detailImgs: ['./images/chunji-detail-01.jpg', './images/chunji-detail-02.jpg', './images/chunji-detail-03.jpg'] },
+            { tag: '3D ANIMATION', title: '时像——数字大士像', desc: '以数字化渐变风格重塑佛像艺术。', details: '《时·像》中两幅大士形象呈现对衬状态，参考了莫高窟初唐大士图像，以数字化风格呈现佛性的视觉表达。', coverImg: './images/fengmian-08.jpg', detailImgs: ['./images/suzifuxiang-detail-01.jpg', './images/suzifuxiang-detail-02.jpg'] },
+            { tag: 'BRAND VISUAL', title: '帕南 品牌全案', desc: '帕南，以东南亚餐饮为主打的餐饮品牌升级方案。', details: '由店名帕南中的拼音首字母P中衍生而出，热情张扬的“帕南红”是他的生命本色。帕帕生长于帕南海岸，热爱美食、钻研美食的他写下了《帕帕的美食日记》。众多食客跟随帕帕的脚步，尝遍了泰国充满烟火气的美食。', coverImg: './images/fengmian-09.jpg', detailImgs: ['./images/panan-detail-01.jpg', './images/panan-detail-02.jpg', './images/panan-detail-03.jpg'] },
+            { 
+                tag: 'BRAND VISUAL', title: '哆肉 品牌全案', 
+                desc: '肉饼+咖啡，轻时尚餐饮品牌视觉。', 
+                details: '"DUOR”，来源拼音文字，读音更有亲和力。以柔软饱满的轮廓线表现“DOUR"的标志外形，迎合年轻消费群体的品牌理念，体现鲜肉饼丰富饱满的特点。', 
+                coverImg: './images/fengmian-10.jpg', 
+                detailImgs: ['./images/duor-detail-01.jpg', './images/duor-detail-02.jpg', './images/duor-detail-03.jpg'] 
+            }
+        ];
+
+        const track = document.getElementById('galleryTrack'), dotsWrap = document.getElementById('galleryDots');
+        let gIdx = 0, targetX = 0, currX = 0, lastIdx = -1, playInt;
+        
+        pData.forEach((data, i) => {
+            const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" style="background:#F5F5F7"><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="rgba(29,29,31,0.2)">COVER 0${i+1}</text></svg>`;
+            const safeFallbackSvg = "data:image/svg+xml;base64," + btoa(svgStr);
+            
+            track.insertAdjacentHTML('beforeend', `
+                <div class="work-card-wrapper">
+                    <div class="work-card" style="border: none; padding: 0;">
+                        <img src="${data.coverImg}" onerror="this.src='${safeFallbackSvg}'" alt="${data.title}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; z-index: 0;">
+                        </div>
+                </div>
+            `);
+            dotsWrap.insertAdjacentHTML('beforeend', `<div class="dot ${i===0?'active':''}"></div>`);
+        });
+        
+        const wrappers = document.querySelectorAll('.work-card-wrapper');
+        const dots = document.querySelectorAll('.dot');
+        const gap = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--space-lg')) || 32;
+
+        wrappers.forEach((w, i) => { w.addEventListener('click', () => goTo(i)); w.addEventListener('mousemove', e => updateMouse(e, w.querySelector('.work-card'))); });
+        dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
+        document.querySelectorAll('.glass-card').forEach(c => c.addEventListener('mousemove', e => updateMouse(e, c)));
+
+        function goTo(i) {
+            gIdx = i; dots.forEach((d, idx) => d.classList.toggle('active', idx === i));
+            clearInterval(playInt); playInt = setInterval(() => goTo((gIdx + 1) % wrappers.length), 4500);
+        }
+
+        function updateText(i) {
+            const txt = document.getElementById('worksTextContent');
+            txt.style.opacity = 0; txt.style.transform = 'translateY(15px)';
+            setTimeout(() => {
+                document.querySelector('.work-category span').innerText = pData[i].tag;
+                document.getElementById('workTitle').innerText = pData[i].title;
+                document.getElementById('workDesc').innerText = pData[i].desc;
+                txt.style.opacity = 1; txt.style.transform = 'translateY(0)';
+            }, 300);
+        }
+
+        function renderGal() {
+            if (wrappers[gIdx]) targetX = -Array.from(wrappers).slice(0, gIdx).reduce((acc, w) => acc + w.offsetWidth + gap, 0);
+            currX += (targetX - currX) * 0.08;
+            track.style.transform = `translateX(${currX}px)`;
+
+            let cardW = wrappers[0].offsetWidth + gap; if (cardW <= gap) cardW = 300;
+            const realIdx = -currX / cardW;
+
+            wrappers.forEach((w, i) => {
+                const rel = i - realIdx, card = w.querySelector('.work-card');
+                const absRel = Math.abs(rel);
+                let scale = absRel < 0.15 ? 1 : 0.85 + (0.15 * Math.max(0, 1 - absRel));
+                let opacity = rel > 0 ? 0.3 + (0.7 * Math.max(0, 1 - rel)) : Math.max(0, 1 + rel);
+                let tX = rel > 0 ? rel * -20 : rel * 40;
+
+                card.style.boxShadow = absRel < 0.15 ? '0 20px 50px rgba(0,0,0,0.08), 0 0 15px rgba(0,102,255,0.15)' : '0 10px 30px rgba(0,0,0,0.03)';
+                w.style.transform = `translateX(${tX}px) scale(${scale})`; w.style.opacity = opacity; w.style.zIndex = 100 - Math.round(absRel)*10;
+            });
+
+            let active = Math.max(0, Math.min(Math.round(realIdx), wrappers.length - 1));
+            if (active !== lastIdx) { updateText(active); lastIdx = active; }
+            requestAnimationFrame(renderGal);
+        }
+
+        updateText(0); goTo(0); renderGal();
+
+        const modalSvgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" style="background:#F5F5F7"><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="bold" fill="rgba(29,29,31,0.2)">[ IMAGE PENDING ]</text></svg>`;
+        const imgFallbackSVG = "data:image/svg+xml;base64," + btoa(modalSvgStr);
+
+        function openCurrentModal() {
+            const data = pData[gIdx];
+            document.getElementById('modalCategory').innerText = data.tag;
+            document.getElementById('modalTitle').innerText = data.title;
+            document.getElementById('modalDesc').innerText = data.details || data.desc;
+            
+            const grid = document.getElementById('modalImagesGrid');
+            grid.innerHTML = ''; 
+            
+            const captions = ["Project Overview & Core Visual", "Design Details & Specifications", "Mockups & Applications", "Visual Expansion", "Final Outcome"];
+
+            if(data.detailImgs && data.detailImgs.length > 0) {
+                data.detailImgs.forEach((imgSrc, index) => {
+                    const captionText = `0${index + 1} / ${captions[index] || 'Project Detail'}`;
+                    grid.insertAdjacentHTML('beforeend', `
+                        <div class="img-block">
+                            <img class="modal-detail-img" src="${imgSrc}" alt="${data.title} - Detail ${index + 1}" onerror="this.src='${imgFallbackSVG}'">
+                            <div class="img-caption">${captionText}</div>
+                        </div>
+                    `);
+                });
+            }
+            
+            document.getElementById('projectModal').classList.add('active');
+            document.body.style.overflow = 'hidden'; 
+            document.querySelector('.modal-content').scrollTop = 0;
+        }
+        
+        function closeModal() { 
+            document.getElementById('projectModal').classList.remove('active'); 
+            document.body.style.overflow = ''; 
+        }
+
+        function closeArchiveModal() {
+            document.getElementById('archiveModal').classList.remove('active');
+            document.body.style.overflow = ''; 
+        }
+
+        function initRing() {
+            const c = document.getElementById('ringContainer'), s = document.getElementById('ringScene');
+            const cardW = Math.min(Math.max(window.innerWidth * 0.09, 90), 140), chord = cardW * 1.25;
+            const frag = document.createDocumentFragment();
+
+            const totalRealImages = 33; 
+
+            for (let i = 0; i < 33; i++) {
+                const isOut = i < 21, count = isOut ? 21 : 12;
+                const r = chord / (2 * Math.sin(Math.PI / count));
+                const a = (360 / count) * (isOut ? i : i - 21) + (isOut ? 0 : 15);
+                
+                const item = document.createElement('div');
+                item.className = 'ring-item';
+                
+                const imgIndex = (i % totalRealImages) + 1;
+                const imagePath = `./images/archive-${imgIndex}.jpg`;
+
+                item.style.backgroundImage = `url('${imagePath}')`;
+                item.style.backgroundSize = 'cover';
+                item.style.backgroundPosition = 'center';
+                item.style.border = 'none'; 
+                item.innerHTML = ''; 
+
+                item.dataset.a = a; item.dataset.r = r; item.dataset.y = isOut ? 20 : -190;
+                
+                item.style.opacity = '0';
+                item.style.transform = `translate(-50%, -50%) rotateY(${a}deg) translateY(300px) scale(0.6)`;
+                item.style.transition = 'transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 1s, filter 0.4s, box-shadow 0.4s';
+                
+                item.addEventListener('mouseenter', function() { cursorDot.classList.add('hovered'); this.style.transform = `translate(-50%,-50%) rotateY(${this.dataset.a}deg) translateZ(${parseFloat(this.dataset.r)+30}px) translateY(${parseFloat(this.dataset.y)-15}px) scale(1.1)`; this.style.zIndex = 50; });
+                item.addEventListener('mouseleave', function() { cursorDot.classList.remove('hovered'); this.style.transform = `translate(-50%,-50%) rotateY(${this.dataset.a}deg) translateZ(${this.dataset.r}px) translateY(${this.dataset.y}px) scale(1)`; this.style.zIndex = 'auto'; });
+                
+                item.addEventListener('click', () => { 
+                    document.getElementById('archiveModalTag').innerText = `FRAGMENT_${i<9?'0'+(i+1):i+1}`;
+                    document.getElementById('archiveModalTitle').innerText = `Visual Concept ${i+1}.0`; 
+                    
+                    const archiveImgEl = document.getElementById('archiveModalImg');
+                    archiveImgEl.onerror = function() { this.src = imgFallbackSVG; };
+                    archiveImgEl.src = imagePath;
+
+                    document.getElementById('archiveModal').classList.add('active'); 
+                    document.body.style.overflow = 'hidden'; 
+                });
+                frag.appendChild(item);
+            }
+            c.appendChild(frag);
+
+            new IntersectionObserver(e => {
+                if(e[0].isIntersecting) {
+                    c.querySelectorAll('.ring-item').forEach((item, idx) => {
+                        setTimeout(() => { item.style.opacity = '1'; item.style.transform = `translate(-50%, -50%) rotateY(${item.dataset.a}deg) translateZ(${item.dataset.r}px) translateY(${item.dataset.y}px) scale(1)`; }, Math.random() * 300 + (idx * 30));
+                    });
+                }
+            }, { threshold: 0.2 }).observe(s);
+
+            let rotY = 0, tVel = 0.12, cVel = 0.12, isDrag = false, lastX = 0;
+            const handleDrag = (x, m) => { if(isDrag) { tVel = (x - lastX) * m; lastX = x; } };
+            
+            s.addEventListener('mousedown', e => { isDrag = true; lastX = e.clientX; });
+            s.addEventListener('touchstart', e => { isDrag = true; lastX = e.touches[0].clientX; }, {passive: true});
+            window.addEventListener('mouseup', () => { isDrag = false; tVel = 0.12; });
+            window.addEventListener('touchend', () => { isDrag = false; tVel = 0.12; });
+            window.addEventListener('mousemove', e => handleDrag(e.clientX, 0.15));
+            window.addEventListener('touchmove', e => handleDrag(e.touches[0].clientX, 0.2), {passive: true});
+
+            (function anim() {
+                cVel += (tVel - cVel) * (isDrag ? 0.3 : 0.05); rotY += cVel;
+                c.style.transform = `rotateX(-8deg) rotateZ(-4deg) rotateY(${rotY}deg)`;
+                requestAnimationFrame(anim);
+            })();
+        }
+
+        setTimeout(initRing, 100);
+        let resizeTimer; window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { document.getElementById('ringContainer').innerHTML = ''; initRing(); }, 300); });
+
+        document.addEventListener('mouseover', e => { if(e.target.closest('a, button, .marquee-item, .close-btn, .archive-close-btn, .img-placeholder, .archive-modal-img')) cursorDot.classList.add('hovered'); });
+        document.addEventListener('mouseout', e => { if(e.target.closest('a, button, .marquee-item, .close-btn, .archive-close-btn, .img-placeholder, .archive-modal-img')) cursorDot.classList.remove('hovered'); });
+
+        // ========================================================================= 
+        // Footer Typing Effect 
+        // ========================================================================= 
+        const footerText = "Infinite Innovation...";
+        const footerTextContainer = document.getElementById('footerTypewriter');
+        let footerTypeIdx = 0;
+        let footerTypingStarted = false;
+
+        function footerTypeWriter() {
+            if (footerTypeIdx < footerText.length) {
+                footerTextContainer.innerHTML += footerText.charAt(footerTypeIdx);
+                footerTypeIdx++;
+                setTimeout(footerTypeWriter, 100); 
+            }
+        }
+
+        const footerObserver = new IntersectionObserver(entries => {
+            if(entries[0].isIntersecting && !footerTypingStarted) {
+                footerTypingStarted = true;
+                setTimeout(footerTypeWriter, 400); 
+            }
+        }, { threshold: 0.5 }); 
+
+        const siteFooter = document.getElementById('siteFooter');
+        if(siteFooter) {
+            footerObserver.observe(siteFooter);
+        }
+    </script>
+</body>
+</html>
